@@ -1,0 +1,14 @@
+# Bằng chứng chạy `node scripts/find-overlaps.js` sau khi tái hiện sự cố (trước khi sửa)
+
+Thao tác tái hiện trên web (`http://localhost:5191`):
+1. Đặt lịch lẻ: Phòng Sen, ngày 29/03/2027, 09:00–10:00 ("Họp nhóm anh Minh") → "Đã đặt phòng".
+2. Đặt lịch lặp hằng tuần: Phòng Sen, bắt đầu 22/03/2027, 4 tuần, 09:00–10:00 ("Họp tuần chị Hà") → web KHÔNG hiện hộp thoại cảnh báo trùng lịch, báo thẳng "Đã đặt 4 buổi hằng tuần".
+3. Thử đổi thứ tự trên Phòng Trúc: đặt lịch lặp từ 22/03/2027 (4 tuần) trước → "Đã đặt 4 buổi hằng tuần"; đặt lịch lẻ ngày 29/03/2027 sau → bị chặn với thông báo "Phòng đã có người đặt trong giờ này".
+
+Kết quả `node scripts/find-overlaps.js`:
+┌─────────┬─────────┬──────────┬────────┬──────────────┬───────────────┬───────────────┐
+│ (index) │ firstId │ secondId │ roomId │ date         │ firstSlot     │ secondSlot    │
+├─────────┼─────────┼──────────┼────────┼──────────────┼───────────────┼───────────────┤
+│ 0       │ 4       │ 6        │ 1      │ '2027-03-29' │ '09:00-10:00' │ '09:00-10:00' │
+└─────────┴─────────┴──────────┴────────┴──────────────┴───────────────┴───────────────┘
+1 overlapping pair(s)
